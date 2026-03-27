@@ -1,0 +1,96 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Smartphone, RefreshCcw, ShieldCheck, Leaf } from "lucide-react";
+
+export default function LeaseLoopWebsite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Hero Section */}
+      <section className="text-center py-20 px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl font-bold mb-6"
+        >
+          LeaseLoop
+        </motion.h1>
+        <p className="text-xl max-w-2xl mx-auto mb-8">
+          Technologie nutzen statt besitzen. Geräte-Abo mit Upgrade,
+          Reparatur und Nachhaltigkeit — alles in einer monatlichen
+          Flatrate.
+        </p>
+        <Button className="text-lg px-8 py-6 rounded-2xl">
+          Jetzt Warteliste beitreten
+        </Button>
+      </section>
+
+      {/* Features */}
+      <section className="grid md:grid-cols-4 gap-6 px-10 pb-20">
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-6 text-center">
+            <Smartphone className="mx-auto mb-4" />
+            <h3 className="font-semibold text-lg">Geräte-Abo</h3>
+            <p>Smartphones, Laptops & Tech flexibel monatlich nutzen.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-6 text-center">
+            <RefreshCcw className="mx-auto mb-4" />
+            <h3 className="font-semibold text-lg">Upgrade jederzeit</h3>
+            <p>Wechsle dein Gerät, wann immer du willst.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-6 text-center">
+            <ShieldCheck className="mx-auto mb-4" />
+            <h3 className="font-semibold text-lg">Reparatur inklusive</h3>
+            <p>Keine Sorgen bei Schäden oder Defekten.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-6 text-center">
+            <Leaf className="mx-auto mb-4" />
+            <h3 className="font-semibold text-lg">Nachhaltig</h3>
+            <p>Jedes Gerät wird wiederaufbereitet und erneut genutzt.</p>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Pricing */}
+      <section className="bg-white py-20 px-6 text-center">
+        <h2 className="text-3xl font-bold mb-10">Preismodelle</h2>
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {["Basic", "Plus", "Pro"].map((plan) => (
+            <Card key={plan} className="rounded-2xl shadow">
+              <CardContent className="p-8">
+                <h3 className="text-xl font-semibold mb-4">{plan}</h3>
+                <p className="text-4xl font-bold mb-4">ab 29€</p>
+                <p className="mb-6">Monatliche Geräte-Flatrate</p>
+                <Button className="rounded-xl">Auswählen</Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Call To Action */}
+      <section className="text-center py-20">
+        <h2 className="text-3xl font-bold mb-4">Werde Early Adopter</h2>
+        <p className="mb-8">Sichere dir als Erste:r Zugang zu LeaseLoop.</p>
+        <Button className="px-10 py-6 text-lg rounded-2xl">
+          Jetzt registrieren
+        </Button>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-10 text-sm text-gray-500">
+        © {new Date().getFullYear()} LeaseLoop — Circular Tech Subscription
+      </footer>
+    </div>
+  );
+}
